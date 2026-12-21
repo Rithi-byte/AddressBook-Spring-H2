@@ -1,8 +1,17 @@
 package com.bridgelabz.addressbookapp.dto;
 
 import jakarta.validation.constraints.NotBlank;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
-// DTO: the data the client sends in POST and PUT calls
+/*
+Use Lombok Library to auto generate getters and setters for the DTO
+- Add Lombok Dependency to POM File
+*/
+@Data                   // Lombok makes getters, setters, toString, equals and hashCode
+@NoArgsConstructor      // needed to convert JSON into this object
+@AllArgsConstructor
 public class AddressBookDTO {
 
     @NotBlank(message = "Name is required")
@@ -10,29 +19,4 @@ public class AddressBookDTO {
 
     @NotBlank(message = "Address is required")
     private String address;
-
-    // Needed to convert JSON into this object
-    public AddressBookDTO() {
-    }
-
-    public AddressBookDTO(String name, String address) {
-        this.name = name;
-        this.address = address;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getAddress() {
-        return address;
-    }
-
-    public void setAddress(String address) {
-        this.address = address;
-    }
 }
