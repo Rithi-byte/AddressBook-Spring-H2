@@ -20,9 +20,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /*
-Introducing Services Layer in AddressBook App
-- The Services Layer manages the Model, not the Controller
-- Use Autowired Annotation to inject the Services Object into the Controller
+Ability for the Services Layer to store the AddressBook Data
+- Store the data in Memory as a List
+- Test GET, GET by ID, POST, PUT to Update by ID, and DELETE using CURL
 */
 @RestController                  // return values are converted to JSON
 @RequestMapping("/addressbook")        // common start of every URL here
