@@ -1,7 +1,7 @@
 package com.bridgelabz.addressbookapp.service;
 
 import com.bridgelabz.addressbookapp.dto.AddressBookDTO;
-import com.bridgelabz.addressbookapp.exception.ContactNotFoundException;
+import com.bridgelabz.addressbookapp.exception.AddressBookException;
 import com.bridgelabz.addressbookapp.model.AddressBookData;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -10,9 +10,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 /*
-Use Lombok Library for Logging
-- Using Annotation @Slf4j at Class Level, Logging is activated
-- Logging Levels, Files and Patterns are handled in application.properties
+Ability to throw User Friendly Errors in case Address Book Id is not found in Address Book App
+- Define a Custom Exception and throw it when the Id is passed as parameter
+- Handle such Exceptions in @ExceptionHandler method for AddressBookException class
 */
 @Slf4j        // Lombok adds: private static final Logger log
 @Service      // Spring creates one object of this class and injects it where needed
@@ -34,7 +34,7 @@ public class AddressBookService implements IAddressBookService {
         return dataList.stream()
                 .filter(data -> data.getId() == id)
                 .findFirst()
-                .orElseThrow(() -> new ContactNotFoundException(id));
+                .orElseThrow(() -> new AddressBookException("Contact with id " + id + " not found"));
     }
 
     @Override
