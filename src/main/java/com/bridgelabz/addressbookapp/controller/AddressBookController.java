@@ -1,7 +1,10 @@
 package com.bridgelabz.addressbookapp.controller;
 
+import com.bridgelabz.addressbookapp.dto.AddressBookDTO;
 import com.bridgelabz.addressbookapp.dto.ResponseDTO;
-import java.util.Map;
+import com.bridgelabz.addressbookapp.model.AddressBookData;
+import jakarta.validation.Valid;
+import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -15,9 +18,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /*
-Create a Rest Controller to demonstrate the various HTTP Methods
+Introducing DTO and Model to AddressBook App
+- Keep the DTO and Model simple with only few fields
 - Use ResponseEntity to return JSON Response
-- Test GET, GET by ID, POST, PUT to Update by ID, and DELETE using CURL
 */
 @RestController                  // return values are converted to JSON
 @RequestMapping("/addressbook")        // common start of every URL here
@@ -26,22 +29,23 @@ public class AddressBookController {
 
     @GetMapping({"", "/"})
     public ResponseEntity<ResponseDTO> getAll() {
-        return new ResponseEntity<>(new ResponseDTO("Get call success", null), HttpStatus.OK);
+        // The controller makes the Model itself for now
+        return new ResponseEntity<>(new ResponseDTO("Get call success", List.of(new AddressBookData(1, new AddressBookDTO("Lisa", "Mumbai")))), HttpStatus.OK);
     }
 
     @GetMapping("/get/{id}")
     public ResponseEntity<ResponseDTO> getById(@PathVariable long id) {
-        return new ResponseEntity<>(new ResponseDTO("Get call success for id: " + id, null), HttpStatus.OK);
+        return new ResponseEntity<>(new ResponseDTO("Get call success for id: " + id, new AddressBookData(id, new AddressBookDTO("Lisa", "Mumbai"))), HttpStatus.OK);
     }
 
     @PostMapping("/create")
-    public ResponseEntity<ResponseDTO> create(@RequestBody Map<String, Object> body) {
-        return new ResponseEntity<>(new ResponseDTO("Created data successfully", body), HttpStatus.CREATED);
+    public ResponseEntity<ResponseDTO> create(@Valid @RequestBody AddressBookDTO dto) {
+        return new ResponseEntity<>(new ResponseDTO("Created data successfully", new AddressBookData(1, dto)), HttpStatus.CREATED);
     }
 
     @PutMapping("/update/{id}")
-    public ResponseEntity<ResponseDTO> update(@PathVariable long id, @RequestBody Map<String, Object> body) {
-        return new ResponseEntity<>(new ResponseDTO("Updated data successfully for id: " + id, body), HttpStatus.OK);
+    public ResponseEntity<ResponseDTO> update(@PathVariable long id, @Valid @RequestBody AddressBookDTO dto) {
+        return new ResponseEntity<>(new ResponseDTO("Updated data successfully for id: " + id, new AddressBookData(id, dto)), HttpStatus.OK);
     }
 
     @DeleteMapping("/delete/{id}")
